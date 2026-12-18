@@ -755,6 +755,71 @@
       flex-shrink: 0;
     }
 
+    /* ── EVENT-POPUP ── */
+    .event-popup {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      overflow: hidden;
+      margin: auto;
+    }
+    .event-popup .popup-flyer {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: var(--cream);
+    }
+    .event-popup .popup-body {
+      padding: 2.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .event-popup .popup-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.5rem;
+    }
+    .event-popup h2 {
+      font-size: 1.7rem;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+    .event-popup .popup-sub {
+      font-size: 0.92rem;
+      color: var(--brown);
+      opacity: 0.85;
+      margin-bottom: 1.1rem;
+    }
+    .event-popup .popup-facts {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--brown);
+      margin-bottom: 1.4rem;
+    }
+    .event-popup .popup-facts li { padding: 0.2rem 0; }
+    .event-popup .modal-close {
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      width: 2rem; height: 2rem;
+      font-size: 1rem;
+      line-height: 2rem;
+      opacity: 0.85;
+      z-index: 2;
+    }
+    @media (max-width: 640px) {
+      .event-popup { grid-template-columns: 1fr; }
+      .event-popup .popup-flyer { max-height: 340px; object-position: top; }
+    }
+
     /* ── FÜR WEN – FLIESSTEXT ── */
     .fuerwen-text {
       max-width: 700px;
@@ -1141,17 +1206,18 @@
             </div>
           </div>
 
-          <!-- Termin Dez -->
+          <!-- Termin Jan -->
           <div style="display:flex; gap:0.9rem; align-items:flex-start; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--cream);">
             <div style="background:var(--blue); color:#fff; border-radius:10px; padding:0.4rem 0.65rem; text-align:center; min-width:48px; flex-shrink:0;">
-              <div style="font-size:1.2rem; font-weight:700; line-height:1;">10</div>
-              <div style="font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase;">Dez.</div>
+              <div style="font-size:1.2rem; font-weight:700; line-height:1;">14</div>
+              <div style="font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase;">Jän.</div>
               <div style="font-size:0.65rem; margin-top:0.2rem; opacity:0.85;">18:00</div>
             </div>
             <div>
-              <div style="font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:600; color:var(--brown); margin-bottom:0.15rem;">Raus aus dem Homeoffice – Rein in die Community</div>
-              <div style="font-size:0.78rem; color:var(--orange); font-weight:500;">Leni Koinegg &amp; Veronika Mitteregger</div>
-              <div style="font-size:0.75rem; color:var(--brown); opacity:0.65; font-style:italic;">THE HOF Café &amp; Coworking</div>
+              <div style="font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:600; color:var(--brown); margin-bottom:0.15rem;">WHY NOT-i Inspiration Night</div>
+              <div style="font-size:0.78rem; color:var(--orange); font-weight:500;">Viktoria Jammernegg &amp; Evelyn Schweinzger · Moderation: Susanne Hartinger</div>
+              <div style="font-size:0.75rem; color:var(--brown); opacity:0.65; font-style:italic;">Raiffeisenbank Gleinstätten · € 25 inkl. Snacks &amp; Getränke</div>
+              <a href="https://eventfrog.at/whynot-inspiration2027" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.4rem; font-size:0.8rem; font-weight:500; color:var(--orange); text-decoration:none;">Tickets auf Eventfrog →</a>
             </div>
           </div>
 
@@ -1162,8 +1228,8 @@
 
           <span class="event-tag">Mitglieder &amp; Gäste</span>
           <div style="margin-top:1.25rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
-            <a href="mailto:whynotnetzwerk@gmail.com?subject=Anmeldung%20Community-Treffen" class="btn btn-primary" style="font-size:0.85rem; padding:0.7rem 1.6rem;">
-              Anmelden &amp; Infos
+            <a href="https://eventfrog.at/whynot-inspiration2027" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.85rem; padding:0.7rem 1.6rem;">
+              Ticket für 14. Jänner
             </a>
             <a href="https://www.instagram.com/whynot.netzwerk" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:0.85rem; padding:0.7rem 1.6rem;">
               Instagram
@@ -1264,6 +1330,27 @@
   <p style="margin-top:0.75rem;">© 2027 WHY NOT-i · Alle Rechte vorbehalten</p>
 </footer>
 
+<!-- ── POPUP: INSPIRATION NIGHT ── -->
+<div class="modal-overlay" id="modal-event">
+  <div class="event-popup">
+    <button class="modal-close" onclick="closeModal('event')" aria-label="Schließen">✕</button>
+    <img src="inspiration-night.jpg" alt="Flyer WHY NOT-i Inspiration Night am 14. Jänner 2027" class="popup-flyer" />
+    <div class="popup-body">
+      <div class="popup-label">Nächste Veranstaltung</div>
+      <h2>Inspiration Night</h2>
+      <p class="popup-sub">Ein neues Jahr. Neue Perspektiven. Gemeinsam größer denken. Zwei Impulsvorträge, Einblicke in unsere Community und viel Zeit für echte Begegnungen.</p>
+      <ul class="popup-facts">
+        <li>📅 <strong>Donnerstag, 14. Jänner 2027</strong>, 18:00 Uhr</li>
+        <li>📍 Raiffeisenbank, 8443 Gleinstätten 168</li>
+        <li>🎟️ € 25 pro Person, inkl. Snacks &amp; Getränke</li>
+      </ul>
+      <div>
+        <a href="https://eventfrog.at/whynot-inspiration2027" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.9rem;">Jetzt Ticket buchen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── MODAL: IMPRESSUM ── -->
 <div class="modal-overlay" id="modal-impressum">
   <div class="modal">
@@ -1309,38 +1396,46 @@
   <div class="modal">
     <button class="modal-close" onclick="closeModal('datenschutz')">✕</button>
     <h2>Datenschutzerklärung</h2>
-    <p>Der Schutz deiner persönlichen Daten ist mir ein wichtiges Anliegen. Nachfolgend informiere ich dich gemäß der Datenschutz-Grundverordnung (DSGVO) und dem österreichischen Datenschutzgesetz (DSG) über die Verarbeitung deiner Daten.</p>
+    <p>Der Schutz deiner persönlichen Daten ist mir ein wichtiges Anliegen. Hier informiere ich dich gemäß der Datenschutz-Grundverordnung (DSGVO) und dem österreichischen Datenschutzgesetz (DSG) darüber, wie ich deine Daten im Rahmen der Website, der Community und der Veranstaltungen von WHY NOT-i verarbeite.</p>
 
     <h3>Verantwortliche Person</h3>
-    <p>Viktoria Jammernegg<br>Steinriegel 78, 8442 Kitzeck, Österreich<br><a href="mailto:whynotnetzwerk@gmail.com">whynotnetzwerk@gmail.com</a></p>
+    <p>Viktoria Jammernegg · WHY NOT-i<br>Steinriegel 78, 8442 Kitzeck, Österreich<br>E-Mail: <a href="mailto:whynotnetzwerk@gmail.com">whynotnetzwerk@gmail.com</a></p>
 
-    <h3>Erhobene Daten</h3>
-    <p>Auf dieser Website werden folgende Daten verarbeitet:</p>
-    <ul>
-      <li>Beim Kontakt per E-Mail: Name und E-Mail-Adresse</li>
-      <li>Technische Daten (z. B. IP-Adresse) durch den Hosting-Anbieter</li>
-    </ul>
+    <h3>Website, Hosting und Cookies</h3>
+    <p>Beim Besuch von whynot-i.at verarbeitet der Hosting-Anbieter GitHub Pages (GitHub, Inc., USA) technische Verbindungsdaten, insbesondere IP-Adressen. Die Verarbeitung dient der Bereitstellung, Stabilität und Sicherheit der Website und beruht auf meinem berechtigten Interesse (Art. 6 Abs. 1 lit. f DSGVO). Nach aktuellem Stand setzt die Website keine eigenen Cookies. Informationen zur Verarbeitung durch GitHub und zu internationalen Datenübermittlungen findest du unter:<br><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></p>
 
-    <h3>Zweck der Datenverarbeitung</h3>
-    <p>Die erhobenen Daten werden ausschließlich zur Kontaktaufnahme und Verwaltung der Community-Mitgliedschaft verwendet. Eine Weitergabe an Dritte erfolgt nicht.</p>
+    <h3>Kontakt und E-Mail-Kommunikation</h3>
+    <p>Wenn du mich kontaktierst, verarbeite ich deinen Namen, deine E-Mail-Adresse, den Inhalt deiner Nachricht und gegebenenfalls weitere von dir übermittelte Angaben, um deine Anfrage zu beantworten. Dies erfolgt zur Vorbereitung oder Erfüllung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO) oder aufgrund meines berechtigten Interesses an der Bearbeitung von Anfragen (lit. f). Für die E-Mail-Kommunikation verwende ich Gmail, einen Dienst von Google. Informationen zum Datenschutz bei Google: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">https://policies.google.com/privacy?hl=de</a></p>
 
-    <h3>Mitgliedschaftsdaten</h3>
-    <p>Im Rahmen der Mitgliedschaft bei WHY NOT-i werden Name, Kontaktdaten und relevante Informationen zur besseren Vernetzung gespeichert. Die Daten werden ausschließlich intern für Community-Zwecke verwendet.</p>
+    <h3>Community-Mitgliedschaft</h3>
+    <p>Für die Aufnahme und Verwaltung deiner Mitgliedschaft verarbeite ich deinen Namen, deine Kontaktdaten, Mitgliedschafts- und gegebenenfalls Rechnungs- und Zahlungsdaten sowie Angaben, die du zur Vernetzung bereitstellst. Die Daten dienen der Mitgliederverwaltung, Kommunikation, Organisation von Treffen und Erbringung der vereinbarten Leistungen (Art. 6 Abs. 1 lit. b DSGVO). Gesetzlich erforderliche Daten verarbeite ich nach lit. c. Mitgliedsprofile oder Kontaktdaten werden nicht ohne geeignete Rechtsgrundlage öffentlich gemacht.</p>
+
+    <h3>WhatsApp-Gruppe</h3>
+    <p>Für den Austausch innerhalb der Community und die Organisation von Treffen steht eine WhatsApp-Gruppe zur Verfügung. Wenn du dich für die Teilnahme an der Gruppe entscheidest, werden insbesondere Telefonnummer, Profilname, Beiträge und gegebenenfalls Profilbild sowie Angaben aus Abstimmungen verarbeitet. Je nach Einstellungen können diese Angaben anderen Gruppenmitgliedern sichtbar sein. Die Teilnahme an der Gruppe erfolgt auf Grundlage deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du für die Zukunft durch Austritt oder Mitteilung an mich widerrufen kannst. Eine bereits erfolgte Weitergabe an andere Gruppenmitglieder lässt sich dadurch nicht rückgängig machen. WhatsApp Ireland Limited verarbeitet Daten nach eigenen Datenschutzbestimmungen: <a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=de" target="_blank" rel="noopener">https://www.whatsapp.com/legal/privacy-policy-eea?lang=de</a></p>
+
+    <h3>Veranstaltungen und Ticketbuchung</h3>
+    <p>Für Communitytreffen, Workshops und Special Events verarbeite ich je nach Veranstaltung deinen Vor- und Nachnamen, deine E-Mail-Adresse, Ticketkategorie, Buchungs- und Teilnahmedaten, Rechnungsanschrift, gegebenenfalls Firma und Zahlungsstatus sowie erforderliche Zusatzangaben. Diese Daten dienen der Anmeldung, Ticketabwicklung, Kommunikation, Einlasskontrolle, Organisation und Abrechnung. Rechtsgrundlagen sind die Vertragsabwicklung (Art. 6 Abs. 1 lit. b DSGVO), gesetzliche Pflichten (lit. c) und bei Buchungen für andere Personen mein berechtigtes Interesse an einer ordnungsgemäßen Veranstaltungsabwicklung (lit. f). Pflichtangaben sind für die jeweilige Buchung erforderlich; freiwillige Angaben bleiben freiwillig. Bei Sammelbuchungen können deine Daten von der buchenden Person stammen.</p>
+
+    <h3>Ticketplattform Eventfrog</h3>
+    <p>Für den Online-Ticketverkauf und die Zahlungsabwicklung nutze ich Eventfrog AG, Neuhardstrasse 38, 4600 Olten, Schweiz. Eventfrog verarbeitet Buchungs- und Zahlungsdaten und stellt mir die für die Veranstaltung erforderlichen Angaben zur Verfügung. Eventfrog ist für seine eigenen Plattformverarbeitungen selbst verantwortlich. Für die Schweiz besteht ein Angemessenheitsbeschluss der EU-Kommission. Weitere Informationen, auch zu Zahlungsdienstleistern und internationalen Übermittlungen, findest du unter: <a href="https://eventfrog.at/de/datenschutzerklaerung.html" target="_blank" rel="noopener">https://eventfrog.at/de/datenschutzerklaerung.html</a></p>
+
+    <h3>Persönliche Empfehlungen und Gutscheine</h3>
+    <p>Bei einer Anmeldung über ein Empfehlungsticket erfasse ich den Namen des einladenden Mitglieds und die Zuordnung zur tatsächlichen Teilnahme. Ich verwende diese Daten zur Abwicklung des Gutscheinvorteils für interne Veranstaltungen und zur Vermeidung fehlerhafter oder mehrfacher Zuordnungen (Art. 6 Abs. 1 lit. b DSGVO für die Abwicklung des Mitgliedervorteils und lit. f für die korrekte Zuordnung). Der Name des empfehlenden Mitglieds stammt von der eingeladenen Person. Dem Mitglied teile ich nur die für seinen Gutschein erforderlichen Informationen mit; Kontaktdaten der eingeladenen Frauen gebe ich hierfür nicht weiter.</p>
+
+    <h3>Newsletter und Veranstaltungseinladungen</h3>
+    <p>Wenn du freiwillig in den Erhalt des WHY NOT-i Newsletters einwilligst, verarbeite ich deinen Namen, deine E-Mail-Adresse und den Nachweis deiner Einwilligung, um dir Inspirationen, Neuigkeiten und Einladungen zu Veranstaltungen zu senden (Art. 6 Abs. 1 lit. a DSGVO). Die Einwilligung ist keine Voraussetzung für eine Ticketbuchung oder Mitgliedschaft. Bei einer Anmeldung durch eine andere Person ist deine eigene Bestätigung erforderlich. Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft per E-Mail an <a href="mailto:whynotnetzwerk@gmail.com">whynotnetzwerk@gmail.com</a> oder über einen vorhandenen Abmeldelink widerrufen. Ohne entsprechende Einwilligung nutze ich deine Eventfrog-Buchungsdaten nicht für Newsletter oder Werbung.</p>
+
+    <h3>Foto- und Videoaufnahmen</h3>
+    <p>Bei Veranstaltungen können Übersichts- und Stimmungsaufnahmen zur Dokumentation sowie Öffentlichkeitsarbeit von WHY NOT-i entstehen. Die Aufnahme und Veröffentlichung auf der Website und den eigenen Social-Media-Kanälen erfolgt nur nach einer Interessenabwägung, soweit mein berechtigtes Interesse an der Dokumentation und Berichterstattung überwiegt (Art. 6 Abs. 1 lit. f DSGVO), und unter Wahrung deiner Persönlichkeits- und Bildnisrechte. Für gezielte Porträts, Interviews und werbliche Einzelaufnahmen hole ich eine gesonderte Einwilligung ein (lit. a). Die Teilnahme ist nicht von einer solchen Einwilligung abhängig. Wenn du nicht aufgenommen werden möchtest oder gegen die Verwendung einer Aufnahme Widerspruch einlegen willst, wende dich bitte vorab, vor Ort oder im Anschluss an mich.</p>
+
+    <h3>Empfänger und internationale Datenübermittlungen</h3>
+    <p>Daten werden nur insoweit an Dritte übermittelt, wie dies für die genannten Zwecke erforderlich und rechtlich zulässig ist. Empfänger können die oben genannten Hosting-, Kommunikations- und Ticketdienste, gegebenenfalls Zahlungsdienstleister, berechtigte Veranstaltungshilfen, Buchhaltung sowie gesetzlich zuständige Stellen sein. Bei Veröffentlichungen sind die jeweiligen Plattformanbieter und die Öffentlichkeit Empfänger. Soweit Dienstleister Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, erfolgt die Übermittlung auf Grundlage eines anwendbaren Angemessenheitsbeschlusses (z. B. Schweiz oder EU-US Data Privacy Framework bei zertifizierten Empfängern) oder geeigneter Garantien wie EU-Standardvertragsklauseln. Informationen zu den jeweiligen Garantien findest du in den verlinkten Datenschutzhinweisen der Anbieter oder kannst sie bei mir anfragen.</p>
 
     <h3>Speicherdauer</h3>
-    <p>Personenbezogene Daten werden nur so lange gespeichert, wie es für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen bestehen.</p>
+    <p>Ich speichere Daten nur so lange, wie dies für den jeweiligen Zweck erforderlich ist. Veranstaltungsdaten lösche ich nach Abschluss der Veranstaltungsabwicklung; hiervon ausgenommen sind erforderliche Abrechnungsunterlagen, notwendige Nachweise für noch offene Gutscheinansprüche und Daten, für die eine andere Rechtsgrundlage besteht. Steuerlich relevante Unterlagen werden in der Regel sieben Jahre ab Ende des betreffenden Kalenderjahres aufbewahrt. Mitgliedsdaten speichere ich für die Dauer der Mitgliedschaft und deren notwendige Abwicklung, Gutscheindaten bis zur Abwicklung des Vorteils, Newsletterdaten bis zum Widerruf oder Ende des Versands und Aufnahmen nur so lange, wie es ihr jeweiliger Zweck erfordert. Gesetzliche Pflichten und die notwendige Geltendmachung oder Abwehr von Rechtsansprüchen können eine längere Aufbewahrung rechtfertigen.</p>
 
     <h3>Deine Rechte</h3>
-    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten sowie das Recht auf Datenübertragbarkeit. Bei Fragen wende dich an: <a href="mailto:whynotnetzwerk@gmail.com">whynotnetzwerk@gmail.com</a></p>
-
-    <h3>Hosting</h3>
-    <p>Diese Website wird über GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf dieser Website werden automatisch Verbindungsdaten (z. B. IP-Adresse) durch den Hosting-Anbieter erfasst. Weitere Infos: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
-
-    <h3>Cookies</h3>
-    <p>Diese Website verwendet keine eigenen Cookies.</p>
-
-    <h3>Beschwerderecht</h3>
-    <p>Du hast das Recht, Beschwerde bei der österreichischen Datenschutzbehörde einzulegen: <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a></p>
+    <p>Du hast nach Maßgabe der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen; die Rechtmäßigkeit der vorherigen Verarbeitung bleibt unberührt. Gegen eine Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen deiner besonderen Situation Widerspruch einlegen. Gegen Direktwerbung kannst du jederzeit ohne Angabe von Gründen Widerspruch einlegen. Wende dich dafür an <a href="mailto:whynotnetzwerk@gmail.com">whynotnetzwerk@gmail.com</a>. Du hast außerdem das Recht, Beschwerde bei der österreichischen Datenschutzbehörde einzulegen: <a href="https://www.dsb.gv.at/" target="_blank" rel="noopener">https://www.dsb.gv.at/</a>.</p>
   </div>
 </div>
 
@@ -1353,6 +1448,16 @@
     document.getElementById('modal-' + type).classList.remove('active');
     document.body.style.overflow = '';
   }
+  // Event-Popup beim Öffnen der Seite
+  window.addEventListener('load', function() {
+    setTimeout(function() { openModal('event'); }, 600);
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(function(o) { o.classList.remove('active'); });
+      document.body.style.overflow = '';
+    }
+  });
   // Close on overlay click
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', function(e) {
